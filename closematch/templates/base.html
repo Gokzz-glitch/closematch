@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CloseMatch{% endblock %}</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1c1c1a;--muted:#6b6b66;--card:#fff;--line:#deded8;--ok:#1d6b3a;--okbg:#e3f3e8;--warn:#8a5a00;--warnbg:#fff3d6;--bad:#a1221b;--badbg:#fde6e4;--accent:#1f4fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:#1c1c1a;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}header .demo{background:#ffd34d;color:#1c1c1a;padding:2px 8px;border-radius:4px;font-weight:600;font-size:12px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.muted{background:#eee;color:var(--muted)}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:14px;background:var(--okbg);color:var(--ok)}.flash.err{background:var(--badbg);color:var(--bad)}
+button,.btn{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #9a9a94;background:#fff;cursor:pointer;color:var(--fg);text-decoration:none;display:inline-block}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.danger{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff}.stat b{display:block;font-size:22px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+img.invoice{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 2px}input[type=text],input[type=date]{font:inherit;padding:6px 8px;border:1px solid #9a9a94;border-radius:6px;width:100%}
+ul.ev{margin:6px 0 8px;padding-left:18px}.small{font-size:13px;color:var(--muted)}
+form.inline{display:inline}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}pre{white-space:pre-wrap;background:#fafaf8;border:1px solid var(--line);padding:10px;border-radius:6px;overflow:auto}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><a href="/"><strong>CloseMatch</strong></a><span class="small" style="color:#ccc">daily close: invoices ↔ payments</span>
+<span style="flex:1"></span><a href="/evidence">Evidence</a><a href="/export.csv">Export reviewed CSV</a></header>
+<main>
+{% if msg %}<div class="flash {% if err %}err{% endif %}" role="status">{{ msg }}</div>{% endif %}
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

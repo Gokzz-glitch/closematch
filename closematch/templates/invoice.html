@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ r.label }} · CloseMatch{% endblock %}
+{% block body %}
+<p><a href="/">← All invoices</a></p>
+<h1>{{ r.label }} <span class="small">{{ r.invoice_id }}</span>
+{% if r.status == 'confirmed' %}<span class="pill ok">confirmed</span>{% elif r.status == 'unmatched' %}<span class="pill muted">left unmatched</span>{% else %}<span class="pill warn">open</span>{% endif %}</h1>
+<div class="two">
+<div>
+<div class="card">
+{% if r.image_path %}<img class="invoice" src="/invoice/{{ r.invoice_id }}/image" alt="Invoice image {{ r.label }}">{% else %}<p class="small">No image (typed invoice).</p>{% endif %}
+<details><summary class="small">OCR text</summary><pre>{{ r.ocr_text or "(none)" }}</pre></details>
+</div>
+</div>
+<div>
+<div class="card">
+<h2>Invoice fields {% if r.verified %}<span class="pill ok">verified by you</span>{% else %}<span class="pill warn">provisional (OCR)</span>{% endif %}</h2>
+<table><thead><tr><th>Field</th><th>OCR read</th><th>OCR status</th></tr></thead><tbody>
+{% for k in ["amount","date","reference"] %}{% set rd = readings.get(k, {}) %}
+<tr><td>{{ k }}</td><td>{% if k == 'amount' and rd.value %}{{ rd.value|int|inr }}{% else %}{{ rd.value or "—" }}{% endif %}</td>
+<td><span class="pill {{ {'found':'ok','uncertain':'warn','ambiguous':'warn','missing':'bad'}.get(rd.status,'muted') }}">{{ rd.status or "n/a" }}</span>
+{% if rd.confidence %}<span class="small"> conf {{ rd.confidence|round|int }}</span>{% endif %}
+{% if rd.note %}<div class="small">{{ rd.note }}</div>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% if r.status == 'open' %}
+<form action="/invoice/{{ r.invoice_id }}/fields" method="post">
+<div class="grid">
+<div><label for="amt">Amount (₹)</label><input id="amt" type="text" name="amount" inputmode="decimal" value="{{ amount_rupees }}" required></div>
+<div><label for="dt">Invoice date</label><input id="dt" type="date" name="inv_date" value="{{ r.inv_date or '' }}"></div>
+<div><label for="ref">Invoice number</label><input id="ref" type="text" name="reference" value="{{ r.reference or '' }}" maxlength="64"></div>
+</div>
+<p><button type="submit" class="primary">{% if r.verified %}Save corrections{% else %}Fields match the paper invoice{% endif %}</button>
+<span class="small">Confirming a match requires verified fields.</span></p>
+</form>
+{% endif %}
+</div>
+
+{% if r.status == 'confirmed' %}
+<div class="card"><h2>Confirmed payment(s)</h2>
+<ul>{% for p in confirmed %}<li>{{ p.payment_id }} · {{ p.date }} · {{ p.amount_paise|inr }} · <span class="small">{{ p.reference }}</span></li>{% endfor %}</ul>
+<form action="/invoice/{{ r.invoice_id }}/reopen" method="post"><button type="submit" class="danger">Undo confirmation</button></form></div>
+{% elif r.status == 'unmatched' %}
+<div class="card"><h2>Left unmatched</h2><form action="/invoice/{{ r.invoice_id }}/reopen" method="post"><button type="submit">Reopen</button></form></div>
+{% elif mr %}
+<div class="card">
+<h2>Candidates <span class="pill {{ label[1] }}">{{ label[0] }}</span></h2>
+{% for reason in mr.reasons %}<p class="small">• {{ reason }}</p>{% endfor %}
+{% for c in mr.candidates[:8] %}
+<div class="card" style="{% if mr.proposal and c.payment_ids == mr.proposal.payment_ids %}border-color:var(--accent);border-width:2px{% endif %}">
+<strong>{{ c.payment_ids|join(" + ") }}</strong> <span class="small">score {{ c.score }}</span>
+{% if mr.proposal and c.payment_ids == mr.proposal.payment_ids %}<span class="pill ok">proposed</span>{% endif %}
+<div class="small">{% for pid in c.payment_ids %}{% set p = pays[pid] %}{{ p.date }} · {{ p.amount_paise|inr }} · {{ p.payer }} · {{ p.reference }}<br>{% endfor %}</div>
+<ul class="ev">{% for e in c.evidence %}<li>{{ e }}</li>{% endfor %}{% for w in c.warnings %}<li><span class="pill warn">warning</span> {{ w }}</li>{% endfor %}</ul>
+<form class="inline" action="/invoice/{{ r.invoice_id }}/confirm" method="post"><input type="hidden" name="payment_ids" value="{{ c.payment_ids|join(',') }}">
+<button type="submit" class="primary" {% if not r.verified %}disabled title="Verify the invoice fields first"{% endif %}>Confirm this match</button></form>
+<form class="inline" action="/invoice/{{ r.invoice_id }}/reject" method="post"><input type="hidden" name="payment_ids" value="{{ c.payment_ids|join(',') }}">
+<button type="submit">Reject</button></form>
+</div>
+{% else %}<p>No candidate payments.</p>{% endfor %}
+<form action="/invoice/{{ r.invoice_id }}/unmatched" method="post"><button type="submit">Leave unmatched (reviewed)</button></form>
+</div>
+{% endif %}
+
+<div class="card"><h2>Decision log</h2>
+<table><tbody>{% for e in events %}<tr><td class="small">{{ e.ts }}</td><td>{{ e.action }}</td><td class="small">{{ e.payment_ids }}</td></tr>{% endfor %}</tbody></table></div>
+</div></div>
+{% endblock %}
