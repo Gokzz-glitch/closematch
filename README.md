@@ -14,6 +14,12 @@ Duplicate amounts and split payments make amount-only matches unreliable. Review
 
 **First user:** Owner or bookkeeper of a small shop who reconciles payment exports with paper invoices; start with one shop, one daily close.
 
+## Where to start
+
+- **Team:** [Roadmap and milestone gates](docs/ROADMAP.md)
+- **Coding agents:** [Repository instructions](AGENTS.md)
+- **Current status:** planning only. The roadmap identifies the first build step and what must be confirmed before coding.
+
 ## Start here
 
 1. [Market research](docs/MARKET-RESEARCH.md)
