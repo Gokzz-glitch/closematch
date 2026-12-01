@@ -30,7 +30,10 @@ from .payments_csv import parse_payments
 def _git_rev() -> str:
     try:
         rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=5).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, timeout=5).stdout.strip()
+        # The receipt itself is excluded: regenerating it must not mark the code revision dirty.
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", ".",
+                                ":(exclude)docs/EVIDENCE.md", ":(exclude)docs/EVIDENCE.json"],
+                               capture_output=True, text=True, timeout=5).stdout.strip()
         return (rev or "unknown") + ("-dirty" if dirty else "")
     except Exception:
         return "unknown"
