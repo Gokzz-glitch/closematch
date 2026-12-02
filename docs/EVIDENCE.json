@@ -1,0 +1,465 @@
+{
+  "seed": 2026,
+  "set": "held-out",
+  "revision": "f91c9b9",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "processor": "x86_64"
+  },
+  "cases": 30,
+  "totals": {
+    "raw_ocr": {
+      "baseline": {
+        "invoices": 35,
+        "correct": 13,
+        "false": 10,
+        "abstained": 12,
+        "correct_abstain": 2
+      },
+      "closematch": {
+        "invoices": 35,
+        "correct": 23,
+        "false": 0,
+        "abstained": 12,
+        "correct_abstain": 6
+      }
+    },
+    "verified": {
+      "baseline": {
+        "invoices": 35,
+        "correct": 17,
+        "false": 10,
+        "abstained": 8,
+        "correct_abstain": 2
+      },
+      "closematch": {
+        "invoices": 35,
+        "correct": 27,
+        "false": 0,
+        "abstained": 8,
+        "correct_abstain": 6
+      }
+    }
+  },
+  "by_category": {
+    "raw_ocr": {
+      "blurry": {
+        "baseline": {
+          "invoices": 5,
+          "correct": 1,
+          "false": 0,
+          "abstained": 4,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 5,
+          "correct": 1,
+          "false": 0,
+          "abstained": 4,
+          "correct_abstain": 0
+        }
+      },
+      "clear": {
+        "baseline": {
+          "invoices": 10,
+          "correct": 10,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 10,
+          "correct": 10,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        }
+      },
+      "duplicate": {
+        "baseline": {
+          "invoices": 10,
+          "correct": 2,
+          "false": 7,
+          "abstained": 1,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 10,
+          "correct": 7,
+          "false": 0,
+          "abstained": 3,
+          "correct_abstain": 1
+        }
+      },
+      "split": {
+        "baseline": {
+          "invoices": 5,
+          "correct": 0,
+          "false": 0,
+          "abstained": 5,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 5,
+          "correct": 5,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        }
+      },
+      "unmatched": {
+        "baseline": {
+          "invoices": 5,
+          "correct": 0,
+          "false": 3,
+          "abstained": 2,
+          "correct_abstain": 2
+        },
+        "closematch": {
+          "invoices": 5,
+          "correct": 0,
+          "false": 0,
+          "abstained": 5,
+          "correct_abstain": 5
+        }
+      }
+    },
+    "verified": {
+      "blurry": {
+        "baseline": {
+          "invoices": 5,
+          "correct": 5,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 5,
+          "correct": 5,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        }
+      },
+      "clear": {
+        "baseline": {
+          "invoices": 10,
+          "correct": 10,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 10,
+          "correct": 10,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        }
+      },
+      "duplicate": {
+        "baseline": {
+          "invoices": 10,
+          "correct": 2,
+          "false": 7,
+          "abstained": 1,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 10,
+          "correct": 7,
+          "false": 0,
+          "abstained": 3,
+          "correct_abstain": 1
+        }
+      },
+      "split": {
+        "baseline": {
+          "invoices": 5,
+          "correct": 0,
+          "false": 0,
+          "abstained": 5,
+          "correct_abstain": 0
+        },
+        "closematch": {
+          "invoices": 5,
+          "correct": 5,
+          "false": 0,
+          "abstained": 0,
+          "correct_abstain": 0
+        }
+      },
+      "unmatched": {
+        "baseline": {
+          "invoices": 5,
+          "correct": 0,
+          "false": 3,
+          "abstained": 2,
+          "correct_abstain": 2
+        },
+        "closematch": {
+          "invoices": 5,
+          "correct": 0,
+          "false": 0,
+          "abstained": 5,
+          "correct_abstain": 5
+        }
+      }
+    }
+  },
+  "false_suggestions": [
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-01",
+      "invoice": "INV-1925",
+      "proposed": [
+        "P0072"
+      ],
+      "truth": [
+        "P0073"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-01",
+      "invoice": "INV-1931",
+      "proposed": [
+        "P0073"
+      ],
+      "truth": [
+        "P0072"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-01",
+      "invoice": "INV-1925",
+      "proposed": [
+        "P0072"
+      ],
+      "truth": [
+        "P0073"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-01",
+      "invoice": "INV-1931",
+      "proposed": [
+        "P0073"
+      ],
+      "truth": [
+        "P0072"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-03",
+      "invoice": "INV-1942",
+      "proposed": [
+        "P0086"
+      ],
+      "truth": [
+        "P0087"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-03",
+      "invoice": "INV-1951",
+      "proposed": [
+        "P0087"
+      ],
+      "truth": [
+        "P0086"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-03",
+      "invoice": "INV-1942",
+      "proposed": [
+        "P0086"
+      ],
+      "truth": [
+        "P0087"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-03",
+      "invoice": "INV-1951",
+      "proposed": [
+        "P0087"
+      ],
+      "truth": [
+        "P0086"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-04",
+      "invoice": "INV-1959",
+      "proposed": [
+        "P0093"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-04",
+      "invoice": "INV-1959",
+      "proposed": [
+        "P0093"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-05",
+      "invoice": "INV-1969",
+      "proposed": [
+        "P0099"
+      ],
+      "truth": [
+        "P0100"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "duplicate-05",
+      "invoice": "INV-1972",
+      "proposed": [
+        "P0100"
+      ],
+      "truth": [
+        "P0099"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-05",
+      "invoice": "INV-1969",
+      "proposed": [
+        "P0099"
+      ],
+      "truth": [
+        "P0100"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "duplicate-05",
+      "invoice": "INV-1972",
+      "proposed": [
+        "P0100"
+      ],
+      "truth": [
+        "P0099"
+      ],
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "unmatched-01",
+      "invoice": "INV-2002",
+      "proposed": [
+        "P0148"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "unmatched-01",
+      "invoice": "INV-2002",
+      "proposed": [
+        "P0148"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "unmatched-02",
+      "invoice": "INV-2006",
+      "proposed": [
+        "P0155"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "unmatched-02",
+      "invoice": "INV-2006",
+      "proposed": [
+        "P0155"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "raw_ocr",
+      "method": "baseline",
+      "case": "unmatched-03",
+      "invoice": "INV-2007",
+      "proposed": [
+        "P0162"
+      ],
+      "truth": null,
+      "label": "-"
+    },
+    {
+      "pass": "verified",
+      "method": "baseline",
+      "case": "unmatched-03",
+      "invoice": "INV-2007",
+      "proposed": [
+        "P0162"
+      ],
+      "truth": null,
+      "label": "-"
+    }
+  ],
+  "ocr": {
+    "invoices": 35,
+    "amount_read_exactly": 31,
+    "seconds_per_invoice_mean": 0.341,
+    "seconds_per_invoice_max": 0.609
+  },
+  "matching_ms_per_case_mean": 0.14,
+  "review_time": "not measured (requires timed operator sessions)"
+}

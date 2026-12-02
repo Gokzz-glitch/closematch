@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "closematch"
+version = "0.1.0"
+description = "Close the day with invoice-to-payment matches a shopkeeper can verify."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi==0.165.0",
+  "uvicorn==0.54.0",
+  "python-multipart==0.0.32",
+  "jinja2==3.1.6",
+  "pillow==13.0.0",
+  "pytesseract==0.3.13",
+  "httpx==0.29.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+closematch = "closematch.__main__:main"
+
+[tool.setuptools]
+packages = ["closematch"]
+
+[tool.setuptools.package-data]
+closematch = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

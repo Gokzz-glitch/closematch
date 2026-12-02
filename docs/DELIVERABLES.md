@@ -20,9 +20,9 @@
 
 ## Produce only when permitted and applicable
 
-- [ ] Working source, setup steps, and placeholder configuration if needed; no secrets
-- [ ] Rights-cleared or synthetic fixtures and baseline evidence
-- [ ] Executed QA receipt tied to exact revision
+- [x] Working source, setup steps, and placeholder configuration if needed; no secrets (gitleaks v8.24.0 over full history: no leaks)
+- [x] Rights-cleared or synthetic fixtures and baseline evidence (`closematch/fixtures.py`, `docs/EVIDENCE.md`)
+- [x] Executed QA receipt tied to exact revision (`docs/EVIDENCE.md`)
 - [ ] Slides / PDF built from verified claims
 - [ ] Actual demo video and independently verified playback
 - [ ] Live link if required; verify signed-out access and the core task
@@ -31,4 +31,4 @@
 
 Potential [Rack It Up Local Business & Commerce](https://rackitup.karmaenterprises.tech/) fit only if built within event rules; otherwise portfolio-first.
 
-Planning only. If implemented before the Rack It Up window, treat that implementation as a standalone portfolio build, not an eligible Rack It Up entry.
+Implemented as a standalone portfolio build (v0.1.0), not an eligible Rack It Up entry. The demo GIF in `docs/media/demo.gif` is a scripted screen capture, not the three-minute video.

@@ -19,4 +19,4 @@ No live banking, real money movement, accounting filing advice, accounting-suite
 
 Compare exact-amount baseline and MVP on the same input. Report false suggestions, correct suggestions, unreviewed coverage, and review time separately. No ambiguous or incomplete case may auto-confirm.
 
-Planning only. If implemented before the Rack It Up window, treat that implementation as a standalone portfolio build, not an eligible Rack It Up entry.
+Implemented as v0.1.0, a standalone portfolio build (not an eligible Rack It Up entry). Results: [EVIDENCE.md](EVIDENCE.md).

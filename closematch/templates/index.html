@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid" aria-label="Close counters">
+  <div class="stat"><span class="small">Invoices</span><b>{{ counters.total }}</b></div>
+  <div class="stat"><span class="small">Confirmed</span><b>{{ counters.confirmed }}</b></div>
+  <div class="stat"><span class="small">Left unmatched</span><b>{{ counters.unmatched }}</b></div>
+  <div class="stat"><span class="small">Still open</span><b>{{ counters.open }}</b></div>
+  <div class="stat"><span class="small">Fields unverified</span><b>{{ counters.unverified }}</b></div>
+  <div class="stat"><span class="small">Rejected proposals</span><b>{{ counters.rejections }}</b></div>
+  <div class="stat"><span class="small">Undone confirmations</span><b>{{ counters.reopened }}</b></div>
+</div>
+<p class="small">Reviewed coverage: {{ counters.reviewed }} of {{ counters.total }} invoices. Nothing is confirmed automatically; open invoices are never exported.</p>
+
+<div class="card">
+<h1>Invoices</h1>
+{% if not rows %}<p>No invoices yet. Upload photos of paper invoices below, or load the demo day.</p>{% else %}
+<table>
+<thead><tr><th>Invoice</th><th>Date</th><th class="num">Amount</th><th>Fields</th><th>Status</th><th>Suggestion</th><th></th></tr></thead>
+<tbody>
+{% for row in rows %}{% set r = row.r %}
+<tr>
+<td><a href="/invoice/{{ r.invoice_id }}">{{ r.label }}</a><div class="small">{{ r.invoice_id }}</div></td>
+<td>{{ r.inv_date or "—" }}</td>
+<td class="num">{{ r.amount_paise|inr }}</td>
+<td>{% if r.verified %}<span class="pill ok">verified</span>{% else %}<span class="pill warn">OCR, unverified</span>{% endif %}</td>
+<td>{% if r.status == 'confirmed' %}<span class="pill ok">confirmed</span>{% elif r.status == 'unmatched' %}<span class="pill muted">left unmatched</span>{% else %}open{% endif %}</td>
+<td>{% if row.mr %}<span class="pill {{ row.label[1] }}">{{ row.label[0] }}</span>
+{% if row.mr.proposal %}<div class="small">{{ row.mr.proposal.payment_ids|join(" + ") }}</div>{% endif %}{% endif %}</td>
+<td><a class="btn" href="/invoice/{{ r.invoice_id }}">Review</a></td>
+</tr>
+{% endfor %}
+</tbody></table>{% endif %}
+</div>
+
+<div class="two">
+<div class="card">
+<h2>1. Payments export (CSV)</h2>
+<form action="/payments" method="post" enctype="multipart/form-data">
+<label for="pf">Columns: payment_id, date (YYYY-MM-DD), amount (₹), reference, payer</label>
+<input id="pf" type="file" name="file" accept=".csv,text/csv" required>
+<button type="submit">Import payments</button>
+</form>
+<h2 style="margin-top:16px">2. Invoice photos (PNG/JPEG)</h2>
+<form action="/invoices" method="post" enctype="multipart/form-data">
+<label for="if">OCR reads amount, date and invoice number; you verify them.{% if not ocr_ok %} <strong>Tesseract not found: fields must be typed.</strong>{% endif %}</label>
+<input id="if" type="file" name="files" accept="image/png,image/jpeg" multiple required>
+<button type="submit">Add invoices</button>
+</form>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<form class="inline" action="/demo" method="post"><button type="submit" class="primary">Load demo day (synthetic)</button></form>
+<form class="inline" action="/reset" method="post"><button type="submit" class="danger">Clear day</button></form>
+</div>
+<div class="card">
+<h2>Payments ({{ payments|length }}, {{ unallocated|length }} not yet matched)</h2>
+{% if payments %}<table><thead><tr><th>ID</th><th>Date</th><th class="num">Amount</th><th>Reference</th></tr></thead><tbody>
+{% for p in payments %}<tr><td>{{ p.payment_id }}{% if p not in unallocated %} <span class="pill ok">matched</span>{% endif %}</td><td>{{ p.date }}</td><td class="num">{{ p.amount_paise|inr }}</td><td class="small">{{ p.reference }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="small">No payments imported.</p>{% endif %}
+</div>
+</div>
+<p class="small">CloseMatch {{ version }} · runs locally · no bank logins, no money movement, no auto-approval.</p>
+{% endblock %}

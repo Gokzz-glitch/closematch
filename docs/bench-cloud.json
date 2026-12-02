@@ -1,0 +1,21 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus": 4,
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "wsl": false
+  },
+  "ocr": {
+    "invoices": 10,
+    "amount_read_exactly": 10,
+    "median_s": 0.297,
+    "max_s": 0.563
+  },
+  "matching": {
+    "invoices": 60,
+    "payments": 400,
+    "median_ms": 86.3
+  },
+  "peak_rss_mb": 77.3
+}
